@@ -2,6 +2,7 @@ import { Controller, Get, Post, Body, Param, Patch } from '@nestjs/common';
 import { OrderService } from './order.service';
 import { CreateOrderDto } from './dto/create-order.dto';
 import { UpdateOrderDto } from './dto/update-order.dto';
+import { OrderStatus } from './entities/order.entity';
 
 @Controller('orders')
 export class OrderController {
@@ -23,7 +24,7 @@ export class OrderController {
   }
   
   @Patch(':id/status')
-  updateStatus(@Param('id') id: string, @Body('status') status: string) {
+  updateStatus(@Param('id') id: string, @Body('status') status: OrderStatus) {
       return this.orderService.updateStatus(id, status);
   }
 

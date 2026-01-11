@@ -8,6 +8,7 @@ import { CreateMomoPaymentDto } from './dto/create-momo-payment.dto';
 import { IPayment } from './interfaces/payment.interface';
 import { MomoService } from './momo.service';
 import { OrderService } from '../order/order.service';
+import { OrderStatus } from '../order/entities/order.entity';
 
 @Injectable()
 export class PaymentService {
@@ -114,7 +115,7 @@ export class PaymentService {
 		// sync Order status
 		if (this.orderService) {
 			try {
-				const orderStatus = resultCode === 0 ? 'completed' : 'cancelled';
+				const orderStatus = resultCode === 0 ? OrderStatus.COMPLETED : OrderStatus.REJECTED;
 				await this.orderService.updateStatus(orderId, orderStatus);
 				this.logger.log(`[handleMomoIpn] Order status synced - orderId=${orderId}, orderStatus=${orderStatus}`);
 			} catch (error) {

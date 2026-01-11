@@ -8,7 +8,7 @@ import { AuthController } from './auth.controller';
 
 @Module({
   imports: [
-    UserModule, // Kết nối với UserModule bạn vừa tạo ở trên
+    UserModule,
     PassportModule,
     JwtModule.registerAsync({
       imports: [ConfigModule],
@@ -21,6 +21,9 @@ import { AuthController } from './auth.controller';
   ],
   providers: [AuthService],
   controllers: [AuthController],
-  exports: [AuthService],
+  exports: [
+    AuthService,
+    JwtModule, // ✅ BAT BUOC
+  ],
 })
 export class AuthModule {}

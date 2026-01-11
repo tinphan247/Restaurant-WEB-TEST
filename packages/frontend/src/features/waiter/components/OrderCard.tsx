@@ -1,5 +1,4 @@
-import { Order } from "../../waiter/types";
-
+import type { Order } from "../types.ts";
 interface OrderCardProps {
   order: Order;
   onAccept: (orderId: string) => void;

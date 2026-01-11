@@ -1,4 +1,4 @@
-import { Order } from '../types';
+import type { Order } from "../types.ts";
 
 interface KitchenOrderCardProps {
   order: Order;

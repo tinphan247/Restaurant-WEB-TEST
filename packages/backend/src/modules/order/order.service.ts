@@ -47,7 +47,7 @@ export class OrderService {
     return order;
   }
   
-  async updateStatus(id: string, status: string) {
+async updateStatus(id: string, status: OrderStatus) {
       await this.orderRepo.update(id, { status });
       return this.findOne(id);
   }
