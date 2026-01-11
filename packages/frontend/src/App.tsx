@@ -22,17 +22,25 @@ import { ScanPage } from './features/customer-view/ScanPage';
 import GuestMenuPage from './features/guest-menu/GuestMenuPage';
 import PaymentPage from './features/payment/PaymentPage';
 
+// Waiter / Kitchen
+import { WaiterRoutes } from './features/waiter/waiter.routes';
+import { KitchenRoutes } from './features/kitchen/kitchen.routes';
+
 //import tạm để test
 import { ReviewPage } from './features/review/ReviewPage';
 /* =======================
-   PROTECTED ROUTE
+   ROLE-BASED ROUTE GUARDS
 ======================= */
-const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
+const RoleBasedRoute = ({ children, allowedRoles }: { children: React.ReactNode; allowedRoles: string[] }) => {
   const token = localStorage.getItem('access_token');
-  const location = useLocation();
+  const userRole = localStorage.getItem('user_role'); // Assuming we store role in localStorage
 
   if (!token) {
     return <Navigate to="/login" state={{ from: location }} replace />;
+  }
+
+  if (!userRole || !allowedRoles.includes(userRole)) {
+    return <Navigate to="/login" replace />;
   }
 
   return <>{children}</>;
@@ -53,7 +61,7 @@ function App() {
       <Route path="/payment" element={<PaymentPage />} />
 
       {/* ===== ADMIN ROUTES (PROTECTED) ===== */}
-      <Route path="/admin" element={<ProtectedRoute><AdminLayout /></ProtectedRoute>}>
+      <Route path="/admin" element={<RoleBasedRoute allowedRoles={['ADMIN']}><AdminLayout /></RoleBasedRoute>}>
         {/* Dashboard */}
         <Route
           index
@@ -147,6 +155,12 @@ function App() {
           }
         />
       </Route>
+
+      {/* ===== WAITER ROUTES ===== */}
+      <Route path="/waiter/*" element={<RoleBasedRoute allowedRoles={['WAITER']}><WaiterRoutes /></RoleBasedRoute>} />
+
+      {/* ===== KITCHEN ROUTES ===== */}
+      <Route path="/kitchen/*" element={<RoleBasedRoute allowedRoles={['KITCHEN']}><KitchenRoutes /></RoleBasedRoute>} />
 
       {/* ===== DEFAULT ===== */}
       <Route path="/" element={<Navigate to="/login" replace />} />

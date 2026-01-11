@@ -1,7 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { OrderEntity } from './entities/order.entity';
+import { OrderEntity, OrderStatus } from './entities/order.entity';
 import { OrderItemEntity } from './entities/order-item.entity';
 import { CreateOrderDto } from './dto/create-order.dto';
 import { UpdateOrderDto } from './dto/update-order.dto';
@@ -22,7 +22,7 @@ export class OrderService {
     const order = this.orderRepo.create({
       table_id: createOrderDto.table_id,
       total_amount: totalAmount,
-      status: 'pending'
+      status: OrderStatus.PENDING
     });
     const savedOrder = await this.orderRepo.save(order);
 

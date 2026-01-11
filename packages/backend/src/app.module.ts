@@ -30,6 +30,8 @@ import { Payment } from './modules/payment/entities/payment.entity';
 
 import { ReviewModule } from './modules/review/review.module';
 import { ReviewEntity } from './modules/review/entities/review.entity';
+import { WaiterModule } from './modules/waiter/waiter.module';
+import { KitchenModule } from './modules/kitchen/kitchen.module';
 
 @Module({
   imports: [
@@ -87,6 +89,8 @@ import { ReviewEntity } from './modules/review/entities/review.entity';
     OrderModule,
     PaymentModule,
     ReviewModule,
+    WaiterModule,
+    KitchenModule,
   ],
 })
 export class AppModule {}

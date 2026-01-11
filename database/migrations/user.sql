@@ -1,5 +1,5 @@
 -- Create Enum for Role
-CREATE TYPE user_role AS ENUM ('USER', 'ADMIN');
+CREATE TYPE user_role AS ENUM ('USER', 'ADMIN', 'WAITER', 'KITCHEN');
 
 -- Create User Table
 CREATE TABLE "users" (

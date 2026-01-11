@@ -30,6 +30,11 @@ export const LoginScreen = ({ onLoginSuccess }: LoginScreenProps = {}) => {
     try {
       const user = await login(data);
       
+      // Store user info in localStorage
+      localStorage.setItem('user_role', user.role);
+      localStorage.setItem('user_name', user.name);
+      localStorage.setItem('user_email', user.email);
+      
       // Kiểm tra role của user
       if (user.role === 'USER') {
         alert(`Chào mừng ${user.name}! Bạn đã đăng nhập thành công với tài khoản khách hàng.`);
@@ -42,6 +47,12 @@ export const LoginScreen = ({ onLoginSuccess }: LoginScreenProps = {}) => {
       } else if (user.role === 'ADMIN') {
         // Admin được redirect đến trang admin (hoặc trang trước đó)
         navigate(from, { replace: true });
+      } else if (user.role === 'WAITER') {
+        // Waiter được redirect đến trang waiter
+        navigate('/waiter', { replace: true });
+      } else if (user.role === 'KITCHEN') {
+        // Kitchen được redirect đến trang kitchen
+        navigate('/kitchen', { replace: true });
       }
     } catch (err: any) {
       // Hiển thị thông báo lỗi dưới input password

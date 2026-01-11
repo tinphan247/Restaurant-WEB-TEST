@@ -1,6 +1,17 @@
 import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, UpdateDateColumn, OneToMany } from 'typeorm';
 import { OrderItemEntity } from './order-item.entity';
 
+export enum OrderStatus {
+  PENDING = 'PENDING',
+  ACCEPTED = 'ACCEPTED',
+  REJECTED = 'REJECTED',
+  IN_KITCHEN = 'IN_KITCHEN',
+  PREPARING = 'PREPARING',
+  READY = 'READY',
+  SERVED = 'SERVED',
+  COMPLETED = 'COMPLETED',
+}
+
 @Entity('orders')
 export class OrderEntity {
     @PrimaryGeneratedColumn('uuid')
@@ -9,8 +20,14 @@ export class OrderEntity {
     @Column()
     table_id: number;
 
-    @Column({ default: 'pending' })
-    status: string;
+    @Column({ nullable: true })
+    waiter_id: string;
+
+    @Column({ nullable: true })
+    kitchen_id: string;
+
+    @Column({ type: 'enum', enum: OrderStatus, default: OrderStatus.PENDING })
+    status: OrderStatus;
 
     @Column('numeric', { precision: 12, scale: 2, default: 0 })
     total_amount: number;
