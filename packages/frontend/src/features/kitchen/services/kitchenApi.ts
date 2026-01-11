@@ -20,17 +20,17 @@ api.interceptors.request.use((config) => {
 
 export const kitchenApi = {
   getOrders: async () => {
-    const response = await api.get('/kitchen/orders');
+    const response = await api.get('/api/kitchen/orders');
     return response.data;
   },
 
   setPreparing: async (orderId: string) => {
-    const response = await api.post(`/kitchen/orders/${orderId}/preparing`);
+    const response = await api.post(`/api/kitchen/orders/${orderId}/preparing`);
     return response.data;
   },
 
   setReady: async (orderId: string) => {
-    const response = await api.post(`/kitchen/orders/${orderId}/ready`);
+    const response = await api.post(`/api/kitchen/orders/${orderId}/ready`);
     return response.data;
   },
 };

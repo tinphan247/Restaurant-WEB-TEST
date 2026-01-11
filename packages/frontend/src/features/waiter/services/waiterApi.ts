@@ -20,22 +20,22 @@ api.interceptors.request.use((config) => {
 
 export const waiterApi = {
   getPendingOrders: async () => {
-    const response = await api.get('/waiter/orders/pending');
+    const response = await api.get('/api/waiter/orders/pending');
     return response.data;
   },
 
   acceptOrder: async (orderId: string) => {
-    const response = await api.post(`/waiter/orders/${orderId}/accept`);
+    const response = await api.post(`/api/waiter/orders/${orderId}/accept`);
     return response.data;
   },
 
   rejectOrder: async (orderId: string) => {
-    const response = await api.post(`/waiter/orders/${orderId}/reject`);
+    const response = await api.post(`/api/waiter/orders/${orderId}/reject`);
     return response.data;
   },
 
   sendToKitchen: async (orderId: string) => {
-    const response = await api.post(`/waiter/orders/${orderId}/send-to-kitchen`);
+    const response = await api.post(`/api/waiter/orders/${orderId}/send-to-kitchen`);
     return response.data;
   },
 };
